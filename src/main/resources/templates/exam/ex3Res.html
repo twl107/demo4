@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ex3Res.html</title>
+    <th:block th:insert="~{include/bs5}"></th:block>
+    <script>
+        'use strict';
+    </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+    <h2>ex3Res.html</h2>
+    <div><a th:href="@{/}" class="btn btn-success">홈으로</a></div>
+    <hr class="border=secondary">
+    <form name="myform" method="post">
+        <table class="table table-bordered">
+            <tr>
+                <th>성명</th>
+                <td><input type="text" name="name" th:value="${dto.name}" class="form-control"></td>
+            </tr>
+            <tr>
+                <th>나이</th>
+                <td><input type="number" name="age" th:value="${dto.age}" class="form-control"></td>
+            </tr>
+            <tr>
+                <th>비밀번호</th>
+                <td><input type="text" name="pwd" th:value="${dto.pwd}" class="form-control"></td>
+            </tr>
+            <tr>
+                <th>성별</th>
+                <td>
+                    <input type="radio" name="gender" value="남자" checked />남자
+                    <input type="radio" name="gender" value="여자" />여자
+                </td>
+            </tr>
+            <tr>
+                <th>직업</th>
+                <td>
+                    <select name="job">
+                        <option selected>학생</option>
+                        <option>회사원</option>
+                        <option>공무원</option>
+                        <option>군인</option>
+                        <option>기타</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th>다녀온산</th>
+                <td>
+                    <input type="checkbox" name="mountain" value="백두산" checked>백두산 &nbsp;
+                    <input type="checkbox" name="mountain" value="한라산">한라산 &nbsp;
+                    <input type="checkbox" name="mountain" value="태백산">태백산 &nbsp;
+                    <input type="checkbox" name="mountain" value="소백산">소백산 &nbsp;
+                    <input type="checkbox" name="mountain" value="우암산">우암산
+                </td>
+            </tr>
+            <td colspan="2" class="text-center">
+                <input type="button" value="돌아가기1" onclick="location.href='/exam/ex3'" class="btn btn-primary"/>
+                <input type="button" value="돌아가기2" th:onclick="|location.href='@{/exam/ex3}'|" class="btn btn-primary"/>
+            </td>
+        </table>
+    </form>
+</div>
+<p><br/></p>
+</body>
+</html>

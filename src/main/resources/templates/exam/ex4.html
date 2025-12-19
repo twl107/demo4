@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ex4.html</title>
+    <th:block th:insert="~{include/bs5}"></th:block>
+    <script>
+        'use strict';
+
+        function modalCheck(age, name) {
+            $(".modal-body .age").html("나이 : " + age);
+            $(".modal-body .name").html("성명 : " + name);
+        }
+    </script>
+</head>
+<body>
+<p><br/></p>
+<div class="container">
+    <h2>ex4.html</h2>
+    <div><a th:href="@{/}" class="btn btn-success">돌아가기</a></div>
+    <div>
+        기본 메세지 : <span th:text="${message1}"></span> / [[${message1}]]<br/>
+        th:text : <span th:text="${message2}"></span> / [[${message2}]]<br/>
+        th:text : <span th:utext="${message2}"></span> / [(${message2})]<br/>
+    </div>
+    <div>
+        <h4>지역변수선언(th:with)</h4>
+        <div th:with="msg='안녕 Springboot'">
+            1.지역변수명 msg = <span th:text="${msg}"></span>
+            <div>
+                2.지역변수명 msg = <span th:text="${msg}"></span>
+            </div>
+        </div>
+        <div>
+            3.지역변수명 msg = <span th:text="${msg}"></span>
+        </div>
+    </div>
+    <hr class="border-secondary">
+    <div>
+        <h4>문자 리터럴</h4>
+        <span th:text="'1.안녕' + ' 반갑다'"></span><br/>
+        <span th:text="'2.안녕 ' + ${message1}"></span><br/>
+        <span th:utext="'3.<u>안녕</u> ' + ${message2}"></span><br/>
+        <span th:utext="|4.안녕 ${message2}|"></span><br/>
+        <span th:utext="|5.<u>안녕</u> ${message2}|"></span><br/>
+    </div>
+    <hr class="border-secondary">
+<!--    <div> > gt, < lt, >= ge, <= le, ! not, == eq, ! = ne</div>-->
+    ${10 > 20} : <span th:text="10 > 20"></span> / <span th:text="${10 gt 20}"></span><br/>
+    ${10 == 20} : <span th:text="10 == 20"></span> / <span th:text="${10 eq 20}"></span><br/>
+    ${10 != 20} : <span th:text="10 != 20"></span> / <span th:text="${10 ne 20}"></span>
+    <hr class="border-secondary">
+    <div>
+        <h4>ExamList객체 내용 출력</h4>
+        <div>
+            <span th:text="${examList[0]}"></span> : <span th:text="${examList[0].name}"></span> : <span th:text="${examList[0].age}"></span><br/>
+            <span th:text="${examList[1]}"></span> : <span th:text="${examList[1].name}"></span> : <span th:text="${examList[1].age}"></span><br/>
+            <span th:text="${examList[2]}"></span> : <span th:text="${examList[2].name}"></span> : <span th:text="${examList[2].age}"></span><br/>
+            <span th:text="${examList[3]}"></span> : <span th:text="${examList[3].name}"></span> : <span th:text="${examList[3].age}"></span><br/>
+            <span th:text="${examList[4]}"></span> : <span th:text="${examList[4].name}"></span> : <span th:text="${examList[4].age}"></span><br/>
+            <span th:text="${examList[5]}"></span> : <span th:text="${examList[5].name}"></span> : <span th:text="${examList[5].age}"></span><br/>
+        </div>
+        <hr class="border-secondary">
+        <div>
+            <span th:text="${examMap[user1]}"></span> : <span th:text="${examMap[user1].name}"></span> : <span th:text="${examMap[user1].age}"></span><br/>
+            <span th:text="${examMap[user2]}"></span> : <span th:text="${examMap[user2].name}"></span> : <span th:text="${examMap[user2].age}"></span><br/>
+            <span th:text="${examMap[user3]}"></span> : <span th:text="${examMap[user3].name}"></span> : <span th:text="${examMap[user3].age}"></span><br/>
+            <span th:text="${examMap[user4]}"></span> : <span th:text="${examMap[user4].name}"></span> : <span th:text="${examMap[user4].age}"></span><br/>
+            <span th:text="${examMap[user5]}"></span> : <span th:text="${examMap[user5].name}"></span> : <span th:text="${examMap[user5].age}"></span><br/>
+            <span th:text="${examMap[user6]}"></span> : <span th:text="${examMap[user6].name}"></span> : <span th:text="${examMap[user6].age}"></span><br/>
+        </div>
+        <hr class="border-secondary">
+        <th:block th:with="su1=100, su2=200">
+            <h4>조건문(if)</h4>
+            <div>
+                큰수 :
+                <th:block th:if="${su1 > su2}">su1([[${su1}]])이 크다</th:block>
+                <th:block th:if="${su1 < su2}">su2([[${su2}]])이 크다</th:block>
+                <th:block th:if="${su1 == su2}">su1과 su2는 같다</th:block>
+                <th:block th:unless="${su1 > su2}">su2([[${su2}]])가 크거나 같다</th:block>
+            </div>
+            <h4>다중 조건문(switch ~ case)</h4>
+            <th:block th:switch="${su1 % 3}">
+                <div th:case="0" th:text="실패"></div>
+                <div th:case="1" th:text="성공"></div>
+                <div th:case="2" th:text="다시도전"></div>
+                <div th:case="*">잘못된 예제</div>
+            </th:block>
+        </th:block>
+        <hr class="border-secondary">
+        <div>
+            <h4>반복문(each)</h4>
+            <th:block  th:each="num : ${#numbers.sequence(5,10)}">
+                <span th:text="${num}"></span> /
+            </th:block>
+            <br/>
+            <th:block th:each="user : ${examList}">
+                <spam th:text="${user}"></spam> :
+                <spam th:text="${user.name}"></spam> :
+                <spam th:text="${user.age}"></spam><br/>
+            </th:block>
+            <br/>
+            <div>
+                <div>상태변수값 : index, count, first, last, size, odd, even, current</div>
+                <h5>전체 user List</h5>
+                <table class="table table-hover text-center">
+                    <tr class="table-secondary">
+                        <th>번호</th>
+                        <th>성명</th>
+                        <th>나이</th>
+                    </tr>
+                    <th:block th:each="user, st : ${examList}">
+                        <th:block th:if="${st.odd}">
+                            <tr class="table-warning">
+                                <td><span th:text="${st.index}"></span> | [[${st.count}]] | [[${st.size - st.index}]]</td>
+                                <td>[[${user.name}]]</td>
+                                <td>[[${user.age}]]</td>
+                            </tr>
+                        </th:block>
+                        <th:block th:unless="${st.odd}">
+                            <tr>
+                                <td><span th:text="${st.index}"></span> | [[${st.count}]] | [[${st.size - st.index}]]</td>
+                                <td>
+                                    <a href="#" th:onclick="modalCheck([[${user.age}]],[[${user.name}]])" data-bs-toggle="modal" data-bs-target="#myModal">[[${user.name}]]</a>
+                                </td>
+                                <td>[[${user.age}]]</td>
+                            </tr>
+                        </th:block>
+                    </th:block>
+                </table>
+            </div>
+        </div>
+    </div>
+    <hr class="border-secondary">
+    <div>
+        <h4>삼항연산자</h4>
+        <div>1.<span th:text="${100 % 2 == 0} ? '짝수' : '홀수'"></span></div>
+        <div>2.<span th:text="${message1} ? ${message1} : '메세지가 없습니다.'"></span></div>
+    </div>
+    <h4>문자열 공백/null 비교(isEmpty)</h4>
+    <th:block th:if="${#strings.isEmpty(examList[0].name)}">등록된 성명이 없습니다.</th:block>
+    <th:block th:if="!${#strings.isEmpty(examList[0].name)}" th:text="${examList[0].name}"></th:block>
+    <hr class="border-secondary">
+    <div>
+        <h4>ExamList 전체 갯수 : [[${#lists.size(examList)}]]건</h4>
+        <h4>ExamList 나이 합계 : [[${#aggregates.sum(examList.![age])}]]살</h4>
+        <h4>ExamList 나이 평균 : [[${#aggregates.avg(examList.![age])}]]살</h4>
+        <h4>날짜 : [[${#calendars.format(#calendars.createNow(), 'yyyy-MM-dd HH:mm:ss')}]]</h4>
+    </div>
+
+    <!-- The Modal -->
+    <div class="modal fade" id="myModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Modal Heading</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="name"></div>
+                    <div class="age"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<p><br/></p>
+</body>
+</html>

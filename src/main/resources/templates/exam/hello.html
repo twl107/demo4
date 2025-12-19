@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>hello.html</title>
+</head>
+<body>
+    <h2>이곳은 hello.html 입니다.</h2>
+    <hr/>
+    <div><a th:href="@{/}">홈으로</a></div>
+    <hr/>
+    <div>
+        아이디 : <span th:text="${mid}">아이디</span><br/>
+        비밀번호 : <span th:text="${pwd}">비밀번호</span><br/>
+    </div>
+    <hr/>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>index.html</title>
+</head>
+<body>
+    <h2>인텔리제이 IDE를 이용한 홈페이지(0)</h2>
+    <h4>이곳은 길동이네 집입니다.</h4>
+    <hr/>
+    <div><img src="/images/1.jpg" width="300px" /></div>
+    <hr/>
+    <div><a href="/exam/hello">hello호출1</a></div>
+    <hr/>
+    <div><a th:href="@{/exam/hello}">hello호출2</a></div>
+    <hr/>
+    <div><a href="/exam/hello?mid=admin&pwd=1234">hello호출3</a></div>
+    <hr/>
+    <!--  <div><a th:href="@{/exam/hello?mid=hkd1234&pwd=4321}">hello호출4</a></div>-->
+    <div><a th:href="@{/exam/hello(mid=hkd1234,pwd=4321)}">hello호출4</a></div>
+    <hr/>
+    <div><a th:href="@{/exam/ex1/atom}">ex1호출5</a></div>
+    <hr/>
+    <div><a th:href="@{/exam/ex2}">ex2호출6</a></div>
+    <hr/>
+    <div><a th:href="@{/exam/ex3}">ex3호출7</a></div>
+    <hr/>
+    <div><a th:href="@{/exam/ex4}">ex4호출8</a></div>
+    <hr/>
+</body>
+</html>
